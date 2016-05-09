@@ -13,11 +13,11 @@
        Hello x = new Hello("HelloWorld!");
        System.out.println("s=" + x.s);验证成员变量值的改变
     }
-}
+    }
 结果为：s = HelloWorld!  
-1 -> this.s = Hello  
-2 -> this.s = HelloWorld!  
-           s=HelloWorld!  
+　　　1 -> this.s = Hello  
+　　　2 -> this.s = HelloWorld!  
+　　　s=HelloWorld!  
 在这个例子中，构造函数Hello中，参数s与类Hello的成员变量s同名，这时如果直接对s进行操作则是对参数s进行操作。若要对类Hello的成员变量s进行操作就应该用this进行引用。运行结果的第一行就是直接对构造函数中传递过来的参数s进行打印结果； 第二行是对成员变量s的打印；第三行是先对成员变量s赋传过来的参数s值后再打印，所以结果是HelloWorld!而第四行是主函数中直接打印类中的成员变量的值，也可以验证成员变量值的改变。
 ####2．把自己当作参数传递时，也可以用this.(this作当前参数进行传递)
         class A {
@@ -47,10 +47,10 @@
         }
     }    
  结果为：HelloAA from A!  
-HelloAB from B!  
-HelloAA from A!  
-HelloAA from A!  
-HelloAB from B!  
+   　　　 HelloAB from B!  
+ 　　  　HelloAA from A!  
+ 　　　 HelloAA from A!  
+　　　HelloAB from B!  
 在这个例子中，对象A的构造函数中，用new B(this)把对象A自己作为参数传递给了对象B的构造函数。
 ####3.有时候，我们会用到一些内部类和匿名类，如事件处理。当在匿名类中用this时，这个this则指的是匿名类或内部类本身。这时如果我们要使用外部类的方法和变量的话，则应该加上外部类的类名。如：
     public class HelloB {
@@ -79,7 +79,7 @@ HelloAB from B!
     public static void main(String[] args) throws Exception {
        new HelloB();
     }
-}
+    }
 在上面这个例子中, thread 是一个匿名类对象，在它的定义中，它的 run 函数里用到了外部类的 run 函数。这时由于函数同名，直接调用就不行了。这时有两种办法，一种就是把外部的 run 函数换一个名字，但这种办法对于一个开发到中途的应用来说是不可取的。那么就可以用这个例子中的办法用外部类的类名加上 this 引用来说明要调用的是外部类的方法 run。
 ####4.在构造函数中，通过this可以调用同一类中别的构造函数。如：
         public class ThisTest {
@@ -114,8 +114,8 @@ HelloAB from B!
        ThisTest thistest = new ThisTest("this测试成功",25);
       
     }
-}
-        结果为：this测试成功
+    }
+结果为：this测试成功
 25
         
 值得注意的是： 
@@ -139,7 +139,7 @@ HelloAB from B!
        p.x = 9;
        p.y = 10;
        p.seeit();
+        }
     }
-}
  结果为：9 10
 代码中的showtest(this),这里的this就是把当前实例化的p传给了showtest（）方法，从而就运行了。
